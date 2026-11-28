@@ -27,26 +27,21 @@ Technologies Used
 
 Project Structure
 
-superstore-sales-profit-analytics/
-│
-├── dataset/
-│   ├── Sample - Superstore.csv
-│   └── sample_superstore_cleaned.csv
-│
-├── analysis/
-│   ├── sales_analysis.py
-│   ├── regression.py
-│   └── regression_result.png
-│
-├── visualizations/
-│   └── charts.py
-│
-├── dashboard/
-│   └── app.py
-│
-├── requirements.txt
-├── README.md
-└── .gitignore
+- superstore-sales-profit-analytics/
+  - dataset/
+    - Sample - Superstore.csv
+    - sample_superstore_cleaned.csv
+  - analysis/
+    - sales_analysis.py
+    - regression.py
+    - regression_result.png
+  - visualizations/
+    - charts.py
+  - dashboard/
+    - app.py
+  - requirements.txt
+  - README.md
+  - .gitignore
 
 Project Modules
 
