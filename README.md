@@ -106,7 +106,7 @@ streamlit run dashboard/app.py
 
 Dashboard Deployment
 
-Deployment link: https://superstore-sales-profit-analytics-bqdsmvskprnsbhvmscqusr.streamlit.app/
+Deployment link:https://superstore-sales-profit-analytics-bqdsmvskprnsbhvmscqusr.streamlit.app/
 
 Conclusion
 
