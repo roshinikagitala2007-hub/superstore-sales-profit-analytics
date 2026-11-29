@@ -1,4 +1,6 @@
 import pandas as pd
+import joblib
+import os
 df=pd.read_csv("dataset/Sample - Superstore_cleaned.csv")
 x=df[["Discount"]]
 y=df["Profit"]
@@ -40,3 +42,18 @@ plt.ylabel("Profit")
 plt.legend()
 plt.savefig("analysis/regression_result.png")
 plt.show()
+# Save trained model
+os.makedirs("models", exist_ok=True)
+
+joblib.dump(model, "models/regression_model.pkl")
+
+# Save evaluation metrics
+metrics = {
+    "MAE": mae,
+    "MSE": mse,
+    "R2 Score": r2
+}
+
+joblib.dump(metrics, "models/regression_metrics.pkl")
+
+print("Model and metrics saved successfully!")

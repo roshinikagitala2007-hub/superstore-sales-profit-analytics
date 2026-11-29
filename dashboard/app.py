@@ -1,6 +1,7 @@
 import streamlit as st
 import pandas as pd
 import matplotlib.pyplot as plt
+import joblib
 st.set_page_config(
     page_title="Retail Sales Dashboard",
     layout="wide"
@@ -137,3 +138,52 @@ st.dataframe(
     summary.round(2),
     use_container_width=True
 )
+# -------- REGRESSION ANALYSIS --------
+
+st.header("Regression Analysis: Discount vs Profit")
+
+# Load existing trained model and metrics
+model = joblib.load("models/regression_model.pkl")
+metrics = joblib.load("models/regression_metrics.pkl")
+
+# Display evaluation metrics
+col1, col2, col3 = st.columns(3)
+
+col1.metric("MAE", f"{metrics['MAE']:.2f}")
+col2.metric("MSE", f"{metrics['MSE']:.2f}")
+col3.metric("R² Score", f"{metrics['R2 Score']:.4f}")
+
+# Display model equation
+st.subheader("Regression Equation")
+
+st.write(
+    f"Predicted Profit = {model.intercept_:.2f} "
+    f"+ ({model.coef_[0]:.2f} × Discount)"
+)
+
+# Display existing regression graph
+st.subheader("Actual vs Predicted Profit")
+
+st.image("analysis/regression_result.png")
+
+# Predict profit for a new discount
+st.subheader("New Discount Prediction")
+
+discount = st.number_input(
+    "Enter discount (0 to 1)",
+    min_value=0.0,
+    max_value=1.0,
+    value=0.30,
+    step=0.05
+)
+
+if st.button("Predict Profit"):
+    new_data = pd.DataFrame({
+        "Discount": [discount]
+    })
+
+    prediction = model.predict(new_data)
+
+    st.success(
+        f"Predicted Profit: {prediction[0]:.2f}"
+    )
